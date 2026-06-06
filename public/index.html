@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatOff | Fashion, Fast</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="pageLoader" class="page-loader" aria-live="polite" aria-label="Loading CatOff">
+        <div class="loader-card">
+            <div class="loader-brand">
+                <img src="/logo.png" alt="" onerror="this.style.display='none'">
+                <span>CatOff</span>
+            </div>
+            <div class="loader-ring" aria-hidden="true"></div>
+            <p id="loaderQuote">Style is loading...</p>
+            <div class="loader-bar" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-main">
+            <a class="brand" href="/" aria-label="CatOff home">
+                <img src="/logo.png" alt="CatOff" onerror="this.style.display='none'">
+                <span>CatOff</span>
+            </a>
+
+            <form class="search-shell" id="searchForm">
+                <select id="searchCategory" aria-label="Search category">
+                    <option value="all">All</option>
+                    <option value="Men">Men</option>
+                    <option value="Women">Women</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+                <input id="searchInput" type="search" placeholder="Search for shirts, dresses, bags..." autocomplete="off">
+                <button id="searchBtn" type="submit" aria-label="Search">Search</button>
+            </form>
+
+            <nav class="header-actions" aria-label="Account actions">
+                <button id="themeToggle" class="icon-action" type="button" aria-label="Toggle theme">Dark</button>
+                <button id="userInfo" class="account-action" type="button">Sign in</button>
+                <button id="wishlistIcon" class="icon-action" type="button">Wishlist <span id="wishlistCount">0</span></button>
+                <button id="cartIcon" class="cart-action" type="button">Cart <span id="cartCount">0</span></button>
+            </nav>
+        </div>
+
+        <div class="category-strip">
+            <button class="nav-hamburger" type="button">All</button>
+            <div class="nav-links">
+                <a href="#" data-filter="all">Today's Deals</a>
+                <a href="#" data-filter="all">New Arrivals</a>
+                <a href="#" data-filter="all">Bestsellers</a>
+                <a href="#" data-filter="Men">Men</a>
+                <a href="#" data-filter="Women">Women</a>
+                <a href="#" data-filter="Accessories">Accessories</a>
+                <a href="#" data-filter="sale">Sale</a>
+            </div>
+            <button class="returns-orders" type="button">Orders</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Fresh drops live now</p>
+                <h1>Style that checks out fast.</h1>
+                <p class="hero-text">Discover daily fashion deals, save favorites, build a cart, and place orders from one clean CatOff storefront.</p>
+                <div class="hero-actions">
+                    <button class="primary-btn" type="button" data-scroll-products>Shop latest</button>
+                    <button class="ghost-btn" type="button" data-filter-button="Accessories">Explore accessories</button>
+                </div>
+            </div>
+            <div class="hero-board" aria-label="CatOff service highlights">
+                <div>
+                    <span>48h</span>
+                    <p>Fast dispatch</p>
+                </div>
+                <div>
+                    <span>30d</span>
+                    <p>Easy returns</p>
+                </div>
+                <div>
+                    <span>4.8</span>
+                    <p>Avg. rating</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="promo-row" aria-label="Shopping benefits">
+            <article>
+                <strong>Free delivery</strong>
+                <span>On orders above ₹999</span>
+            </article>
+            <article>
+                <strong>Secure checkout</strong>
+                <span>Order confirmation saved</span>
+            </article>
+            <article>
+                <strong>Curated fashion</strong>
+                <span>Men, women, and accessories</span>
+            </article>
+        </section>
+
+        <section id="productsSection" class="storefront">
+            <aside class="filters-panel">
+                <div class="panel-head">
+                    <h2>Shop CatOff</h2>
+                    <button id="clearFilters" type="button">Clear</button>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Category</span>
+                    <div class="category-buttons">
+                        <button class="category-btn active" data-category="all" type="button">All</button>
+                        <button class="category-btn" data-category="Men" type="button">Men</button>
+                        <button class="category-btn" data-category="Women" type="button">Women</button>
+                        <button class="category-btn" data-category="Accessories" type="button">Accessories</button>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" for="sortSelect">Sort by</label>
+                    <select id="sortSelect">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to high</option>
+                        <option value="price-high">Price: High to low</option>
+                        <option value="name">Name</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label" for="maxPrice">Max price</label>
+                    <input id="maxPrice" type="range" min="500" max="10000" step="250" value="10000">
+                    <span id="maxPriceValue">Up to ₹10,000</span>
+                </div>
+            </aside>
+
+            <section class="products-section">
+                <div class="section-toolbar">
+                    <div>
+                        <p class="eyebrow">Latest catalog</p>
+                        <h2 id="catalogTitle">All products</h2>
+                    </div>
+                    <p id="resultCount" class="result-count">Loading...</p>
+                </div>
+                <div id="productsGrid" class="products-grid">
+                    <div class="loading-card">Loading products...</div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <button id="floatingAddBtn" class="floating-add-btn" type="button" style="display:none;" aria-label="Add product">+</button>
+
+    <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content form-modal">
+            <button class="close-modal modal-close" type="button" aria-label="Close">&times;</button>
+            <h2 id="modalTitle">Add New Product</h2>
+            <form id="productForm">
+                <label>Product name <input type="text" id="productName" required></label>
+                <label>Description <textarea id="productDesc" rows="3"></textarea></label>
+                <label>Price (₹) <input type="number" id="productPrice" step="0.01" min="1" required></label>
+                <label>Category
+                    <select id="productCategory">
+                        <option value="Men">Men</option>
+                        <option value="Women">Women</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </label>
+                <label>Default size
+                    <select id="productSize">
+                        <option value="XS">XS</option>
+                        <option value="S">S</option>
+                        <option value="M" selected>M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                    </select>
+                </label>
+                <label>Product image <input type="file" id="productImage" accept="image/*"></label>
+                <div id="imagePreview"></div>
+                <button class="primary-btn wide" type="submit">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="modal-content cart-modal">
+            <button class="close-cart modal-close" type="button" aria-label="Close">&times;</button>
+            <h2 id="cartTitle">Shopping Cart</h2>
+            <div id="cartItems" class="stack-list"></div>
+            <div class="cart-summary">
+                <div><span>Subtotal</span><strong>₹<span id="cartTotal">0</span></strong></div>
+                <div><span>Delivery</span><strong id="deliveryFee">Free</strong></div>
+                <div class="summary-total"><span>Total</span><strong>₹<span id="grandTotal">0</span></strong></div>
+            </div>
+            <div id="checkoutSection" class="checkout-section" style="display:none;">
+                <textarea id="shippingAddress" placeholder="Delivery address" rows="3"></textarea>
+                <fieldset class="payment-options">
+                    <legend>Payment method</legend>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="upi" checked>
+                        <span>
+                            <strong>UPI</strong>
+                            <small>Pay with Google Pay, PhonePe, Paytm, or any UPI app</small>
+                        </span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="card">
+                        <span>
+                            <strong>Debit / Credit Card</strong>
+                            <small>Visa, Mastercard, RuPay, and Amex supported</small>
+                        </span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="netbanking">
+                        <span>
+                            <strong>Net Banking</strong>
+                            <small>Pay securely through your bank</small>
+                        </span>
+                    </label>
+                    <label class="payment-option disabled">
+                        <input type="radio" name="paymentMethod" value="cod" disabled>
+                        <span>
+                            <strong>Cash on Delivery</strong>
+                            <small>Currently unavailable</small>
+                        </span>
+                    </label>
+                </fieldset>
+                <div id="paymentDetails" class="payment-details"></div>
+                <button id="checkoutBtn" class="primary-btn wide" type="button">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="wishlistModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
+        <div class="modal-content">
+            <button class="close-wishlist modal-close" type="button" aria-label="Close">&times;</button>
+            <h2 id="wishlistTitle">Wishlist</h2>
+            <div id="wishlistItems" class="stack-list"></div>
+        </div>
+    </div>
+
+    <div id="ordersModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+        <div class="modal-content">
+            <button class="close-orders modal-close" type="button" aria-label="Close">&times;</button>
+            <h2 id="ordersTitle">Orders</h2>
+            <div id="ordersList" class="stack-list"></div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <div class="modal-content login-content">
+            <button class="close-login modal-close" type="button" aria-label="Close">&times;</button>
+            <h2 id="loginTitle">Sign in to CatOff</h2>
+            <p>Sign in to sync cart, wishlist, orders, and reviews.</p>
+            <button id="googleLoginBtn" class="google-signin-btn-large" type="button">Continue with Google</button>
+            <button class="ghost-btn wide close-login-secondary" type="button">Keep browsing</button>
+        </div>
+    </div>
+
+    <div id="productDetailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+        <div class="modal-content product-detail-modal">
+            <button class="close-detail modal-close" type="button" aria-label="Close">&times;</button>
+            <div class="product-detail-container">
+                <div class="product-detail-image">
+                    <img id="detailImage" src="" alt="">
+                </div>
+                <div class="product-detail-info">
+                    <p id="detailCategory" class="detail-category"></p>
+                    <h1 id="detailName"></h1>
+                    <div class="detail-rating"><span id="detailStars">★★★★★</span> <span id="detailRatingCount">(0 reviews)</span></div>
+                    <div class="detail-price">₹<span id="detailPrice"></span></div>
+                    <p id="detailDesc" class="detail-description"></p>
+                    <div class="detail-grid">
+                        <label>Size
+                            <select id="detailSize">
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M" selected>M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </label>
+                        <div>
+                            <span class="field-label">Quantity</span>
+                            <div class="quantity-selector">
+                                <button id="qtyMinus" type="button">-</button>
+                                <span id="detailQuantity">1</span>
+                                <button id="qtyPlus" type="button">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-actions" id="detailActions"></div>
+                    <div class="detail-shipping">
+                        <p>Free delivery above ₹999</p>
+                        <p>30-day return policy</p>
+                        <p>In stock and ready to dispatch</p>
+                    </div>
+                    <button id="sizeGuideLink" class="link-button" type="button">Size guide</button>
+                </div>
+            </div>
+            <section class="reviews-section">
+                <div class="review-head">
+                    <h3>Customer Reviews</h3>
+                </div>
+                <div id="detailReviews" class="reviews-list"></div>
+                <div id="addReviewSection" class="review-form" style="display:none;">
+                    <h4>Write a review</h4>
+                    <select id="reviewRating">
+                        <option value="5">5 stars</option>
+                        <option value="4">4 stars</option>
+                        <option value="3">3 stars</option>
+                        <option value="2">2 stars</option>
+                        <option value="1">1 star</option>
+                    </select>
+                    <textarea id="reviewComment" placeholder="Share your experience..." rows="3"></textarea>
+                    <button id="submitReviewBtn" class="primary-btn" type="button">Submit Review</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="sizeGuideModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="sizeGuideTitle">
+        <div class="modal-content size-guide-modal">
+            <button class="close-size-guide modal-close" type="button" aria-label="Close">&times;</button>
+            <h2 id="sizeGuideTitle">Size Guide</h2>
+            <table class="size-chart">
+                <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hips</th></tr></thead>
+                <tbody>
+                    <tr><td>XS</td><td>32-34</td><td>26-28</td><td>34-36</td></tr>
+                    <tr><td>S</td><td>35-37</td><td>29-31</td><td>37-39</td></tr>
+                    <tr><td>M</td><td>38-40</td><td>32-34</td><td>40-42</td></tr>
+                    <tr><td>L</td><td>41-43</td><td>35-37</td><td>43-45</td></tr>
+                    <tr><td>XL</td><td>44-46</td><td>38-40</td><td>46-48</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
